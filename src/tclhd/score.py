@@ -197,6 +197,24 @@ def tc_status_counts(run: dict) -> dict:
             for name in ("failed", "passed", "not_triggered")}
 
 
+def first_out_of_band(history: list[dict], band: dict, from_step: int, total: int):
+    """First epoch end at or after from_step where any watched signal is out of
+    the widened band, before patience is applied. Returns its step or None."""
+    for e in history:
+        step = last_step_of_epoch(e["epoch"], total)
+        if step < from_step:
+            continue
+        for layer, layer_band in band.items():
+            for sig in layer_band:
+                lo = float(layer_band[sig]["low"][e["epoch"] - 1])
+                hi = float(layer_band[sig]["high"][e["epoch"] - 1])
+                pos = band_position(e["layers"][layer][sig], lo, hi,
+                                    signal_margin(sig, SETTINGS["lhd_margin"]), SETTINGS["lhd_floor"])
+                if pos != "inside":
+                    return step
+    return None
+
+
 def lhd_alarm(history: list[dict], band: dict) -> dict | None:
     return replay(history, band, SETTINGS["lhd_margin"], SETTINGS["lhd_floor"], SETTINGS["lhd_patience"])
 
@@ -261,7 +279,9 @@ def main() -> None:
         lhd_alarm_step = {}
         for det in ("lhd", "lhd5"):
             alarm = lhd_alarm(hist, bands[det])
-            row = dict(base, detector=det, overhead_seconds=lhd_cost)
+            out_step = first_out_of_band(hist, bands[det], bug_step or 0, total)
+            row = dict(base, detector=det, overhead_seconds=lhd_cost,
+                       first_out_of_band_step=out_step if out_step is not None else "")
             if alarm is None:
                 row.update(fired=0, first_alarm_step="", first_alarm_epoch="", alarms=0,
                            false_alarms_healthy=0, caught=0 if bug_step else "", delay_steps="",
@@ -288,7 +308,8 @@ def main() -> None:
             first = vs[0] if vs else None
             first_post = post[0] if post else None
             only = [v for v in post if inv_in_fresh.get(v["inv"], 0) == 0]
-            row = dict(base, detector=det, overhead_seconds=tc_cost, fired=int(bool(vs)),
+            row = dict(base, detector=det, overhead_seconds=tc_cost, first_out_of_band_step="",
+                       fired=int(bool(vs)),
                        first_alarm_step=first["step"] if first else "",
                        first_alarm_epoch=epoch_of_step(first["step"]) if first else "",
                        alarms=len(vs), false_alarms_healthy=len(pre),
