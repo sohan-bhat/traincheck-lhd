@@ -185,7 +185,7 @@ def write_env() -> None:
     def lhd_commit() -> str:
         import importlib.metadata as md
         url = json.loads(md.distribution("lhd").read_text("direct_url.json"))
-        return url["url"] + "@" + url["vcs_info"]["commit_id"]
+        return url["vcs_info"]["commit_id"]
 
     cpu = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip()
     info = {"python": platform.python_version(), "torch": torch.__version__, "numpy": numpy.__version__,

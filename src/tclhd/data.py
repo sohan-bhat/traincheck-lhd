@@ -14,7 +14,7 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
-GTSRB_PATH = os.environ.get("TCLHD_GTSRB", "/Users/sohanb/code/projects/lhd/data/gtsrb32.pt")
+GTSRB_PATH = os.environ.get("TCLHD_GTSRB", os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "lhd", "data", "gtsrb32.pt")))
 VAL_SIZE = 4000
 PROBE_SIZE = 256
 EVAL_CHUNK = 2048

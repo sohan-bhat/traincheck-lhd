@@ -33,6 +33,6 @@ torch,2.2.2
 numpy,1.26.4
 pandas,2.3.3
 traincheck_commit,270dff12741262ac95c0abfa527c2f9a22b214d9
-lhd_commit,file:///Users/sohanb/code/projects/lhd@0b912e21582d726a6d5d487e07dcab61cac40cb9
+lhd_commit,0b912e21582d726a6d5d487e07dcab61cac40cb9
 cpu,Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz
 os,macOS 15.5
