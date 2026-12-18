@@ -90,7 +90,7 @@ def test_step_mapping():
 
 
 def test_epoch_helpers():
-    assert epoch_of_step(1) == 1 and epoch_of_step(417) == 1 and epoch_of_step(418) == 2
+    assert epoch_of_step(0) == 0 and epoch_of_step(1) == 1 and epoch_of_step(417) == 1 and epoch_of_step(418) == 2
     assert last_step_of_epoch(2, 3336) == 834
 
 
