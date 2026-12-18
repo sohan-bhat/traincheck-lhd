@@ -1,0 +1,20 @@
+# traincheck-lhd
+
+TrainCheck and LHD on the same buggy PyTorch SignNet runs on GTSRB.
+
+## Install
+
+    git clone https://github.com/OrderLab/TrainCheck third_party/TrainCheck
+    git -C third_party/TrainCheck checkout 270dff12741262ac95c0abfa527c2f9a22b214d9
+    uv venv -p /opt/anaconda3/bin/python .venv
+    uv pip install -p .venv/bin/python -r requirements.txt
+    uv pip install -p .venv/bin/python -e .
+    export TCLHD_GTSRB=/Users/sohanb/code/projects/lhd/data/gtsrb32.pt
+
+## Commands
+
+    .venv/bin/python -m pytest -q
+    nohup .venv/bin/python -m tclhd.study > logs/study.log 2>&1 &
+    .venv/bin/python -m tclhd.study --dry
+    echo 4 > work/workers
+    .venv/bin/python -m tclhd.score
