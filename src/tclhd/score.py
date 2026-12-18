@@ -358,7 +358,8 @@ def identity_row(r: dict, data: dict, pdata: dict, steps: list[dict], psteps: li
             "val_acc_tc": data["history"][-1]["val_accuracy"],
             "val_acc_plain": pdata["history"][-1]["val_accuracy"],
             "traincheck_tc": int(data["metadata"]["traincheck"]),
-            "traincheck_plain": int(pdata["metadata"]["traincheck"])}
+            "traincheck_plain": int(pdata["metadata"]["traincheck"]),
+            "bug_on_tc": int(data["metadata"]["bug_on"]), "bug_on_plain": int(pdata["metadata"]["bug_on"])}
 
 
 def coverage_rows(targets: list[dict]) -> list[dict]:
