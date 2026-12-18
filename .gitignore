@@ -1,0 +1,12 @@
+.venv/
+third_party/
+data/
+runs/
+traces/
+work/
+logs/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+*.tmp
