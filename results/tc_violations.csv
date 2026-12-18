@@ -1,0 +1,43 @@
+run_id,role,bug,seed,inv,relation,step,epoch,step_reported,tc_step,tc_step_reported,stage,function,healthy_part,fresh_runs_violated,text
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,286,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,Optimizer.zero_grad() always occurs when SGD.step() is called
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,287,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,Optimizer.zero_grad() always occurs when sgd.sgd() is called
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,377,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,380,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,381,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad_ID: above_zero --> above_zero
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,873,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,876,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1000,bug,no_zero_grad,1000,877,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad_ID: above_zero --> above_zero
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,286,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,Optimizer.zero_grad() always occurs when SGD.step() is called
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,287,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,Optimizer.zero_grad() always occurs when sgd.sgd() is called
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,377,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,380,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,381,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad_ID: above_zero --> above_zero
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,873,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,876,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1001,bug,no_zero_grad,1001,877,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad_ID: above_zero --> above_zero
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,286,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,Optimizer.zero_grad() always occurs when SGD.step() is called
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,287,FunctionCoverRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,Optimizer.zero_grad() always occurs when sgd.sgd() is called
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,377,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,380,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,381,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() changes Parameter.grad_ID: above_zero --> above_zero
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,873,FunctionLeadRelation,837,3,828,840,830,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always precedes Optimizer.zero_grad()
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,876,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad: None --> non-zero
+bug-no_zero_grad-s1002,bug,no_zero_grad,1002,877,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() changes Parameter.grad_ID: above_zero --> above_zero
+bug-opt_missing_layer-s1000,bug,opt_missing_layer,1000,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-opt_missing_layer-s1000,bug,opt_missing_layer,1000,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-opt_missing_layer-s1000,bug,opt_missing_layer,1000,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()
+bug-opt_missing_layer-s1001,bug,opt_missing_layer,1001,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-opt_missing_layer-s1001,bug,opt_missing_layer,1001,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-opt_missing_layer-s1001,bug,opt_missing_layer,1001,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()
+bug-opt_missing_layer-s1002,bug,opt_missing_layer,1002,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-opt_missing_layer-s1002,bug,opt_missing_layer,1002,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-opt_missing_layer-s1002,bug,opt_missing_layer,1002,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1000,bug,requires_grad_off,1000,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1000,bug,requires_grad_off,1000,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-requires_grad_off-s1000,bug,requires_grad_off,1000,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1001,bug,requires_grad_off,1001,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1001,bug,requires_grad_off,1001,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-requires_grad_off-s1001,bug,requires_grad_off,1001,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1002,bug,requires_grad_off,1002,369,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd._single_tensor_sgd()
+bug-requires_grad_off-s1002,bug,requires_grad_off,1002,370,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.SGD.step,0,0,SGD.step() always calls sgd.sgd()
+bug-requires_grad_off-s1002,bug,requires_grad_off,1002,867,APIContainRelation,837,3,837,840,840,training,torch.optim.sgd.sgd,0,0,sgd.sgd() always calls sgd._single_tensor_sgd()

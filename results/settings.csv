@@ -1,0 +1,38 @@
+key,value
+epochs,8
+batch_size,64
+lr,0.005
+gamma,0.95
+optimizer,SGD
+init_std,0.1
+threads,1
+workers,4
+train_images,26640
+val_images,4000
+probe_images,256
+steps_per_epoch,417
+bug_epoch,3
+bug_step,835
+bug_layer,conv2
+dead_fraction,0.5
+lhd_margin,0.5
+lhd_floor,0.05
+lhd_patience,3
+tc_ref_sampling_interval,100
+tc_ref_warm_up_steps,10
+tc_check_sampling_interval,10
+tc_check_warm_up_steps,10
+tc_model_tracker,subclass
+tc_ref_runs,10
+cal_seeds,0 1 2 3 4 5 6 7 8 9
+fresh_seeds,1000 1001 1002 1003 1004 1005 1006 1007 1008 1009
+bug_seeds,1000 1001 1002
+bugs,frozen dead no_zero_grad opt_missing_layer requires_grad_off
+python,3.10.16
+torch,2.2.2
+numpy,1.26.4
+pandas,2.3.3
+traincheck_commit,270dff12741262ac95c0abfa527c2f9a22b214d9
+lhd_commit,file:///Users/sohanb/code/projects/lhd@0b912e21582d726a6d5d487e07dcab61cac40cb9
+cpu,Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz
+os,macOS 15.5
