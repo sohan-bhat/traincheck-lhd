@@ -342,18 +342,23 @@ def table_text(table: dict, inv: int) -> str:
     return ""
 
 
+def _gap(x: float, y: float) -> float:
+    """Absolute difference, 0 when both are nan, infinite when only one is."""
+    if math.isnan(x) or math.isnan(y):
+        return 0.0 if math.isnan(x) and math.isnan(y) else math.inf
+    return abs(x - y)
+
+
 def identity_row(r: dict, data: dict, pdata: dict, steps: list[dict], psteps: list[dict]) -> dict:
     """Is the run under TrainCheck the same run as the plain one."""
     diff = 0.0
     for a, b in zip(data["history"], pdata["history"]):
         for layer in a["layers"]:
             for sig in SIGNALS_V2:
-                x, y = a["layers"][layer][sig], b["layers"][layer][sig]
-                if not (math.isnan(x) and math.isnan(y)):
-                    diff = max(diff, abs(x - y))
-    loss_diff = max((abs(a["loss"] - b["loss"]) for a, b in zip(steps, psteps)
-                     if not (math.isnan(a["loss"]) and math.isnan(b["loss"]))), default=0.0)
+                diff = max(diff, _gap(a["layers"][layer][sig], b["layers"][layer][sig]))
+    loss_diff = max((_gap(a["loss"], b["loss"]) for a, b in zip(steps, psteps)), default=0.0)
     return {"run_id": r["run_id"], "epochs": len(data["history"]), "steps": len(steps),
+            "steps_plain": len(psteps),
             "max_abs_signal_diff": diff, "max_abs_loss_diff": loss_diff,
             "val_acc_tc": data["history"][-1]["val_accuracy"],
             "val_acc_plain": pdata["history"][-1]["val_accuracy"],
