@@ -1,0 +1,5 @@
+run_id,seed,plain_wall_seconds,tc_collect_wall_seconds,tc_check_wall_seconds,collect_overhead_seconds,plain_train_seconds,tc_train_seconds,lhd_seconds_plain,lhd_seconds_tc,tc_failed_invariants
+fresh-none-s1000,1000,449.7,580.53,140.44,130.83,445.99,561.69,10.19,10.81,0
+fresh-none-s1001,1001,449.34,580.54,141.73,131.2,445.6,561.89,10.39,10.83,0
+fresh-none-s1002,1002,445.71,575.43,137.66,129.72,441.99,555.79,10.23,10.6,0
+fresh-none-s1003,1003,444.52,573.58,130.66,129.06,440.61,553.72,10.13,10.63,0
