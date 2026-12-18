@@ -111,7 +111,7 @@ def _collect(run: dict, path: Path, invariants: Path | None) -> float:
         cmd += ["--invariants", str(invariants),
                 "--sampling-interval", str(SETTINGS["tc_check_sampling_interval"]),
                 "--warm-up-steps", str(SETTINGS["tc_check_warm_up_steps"])]
-    return call(cmd, path, "collect", {"TCLHD_SPEC": str(path / "spec.json")})
+    return call(cmd, path, "collect", {"TCLHD_SPEC": str(spec)})
 
 
 def task_ref(run: dict) -> None:
