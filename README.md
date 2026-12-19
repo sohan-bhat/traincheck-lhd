@@ -21,3 +21,5 @@ TrainCheck and LHD on the same buggy PyTorch SignNet runs on GTSRB.
     echo 4 > work/workers
     .venv/bin/python -m tclhd.score
     nohup .venv/bin/python -m tclhd.timing > logs/timing.log 2>&1 &
+
+Built by [Sohan Bhat](https://sohanbhat.me/).
